@@ -1,0 +1,37 @@
+---
+id: 9873cf2d-d6e1-40dd-9532-72f6c14110c9
+---
+sequenceDiagram
+    participant User
+    participant UI as Browser UI
+    participant Privacy as Privacy Engine
+    participant ThreatEye as ThreatEye AI
+    participant API as FastAPI Backend
+    participant WebView as WebView Engine
+    participant Website
+
+    User->>UI: Enter URL
+    UI->>Privacy: Check Privacy Lists
+    Privacy-->>UI: Filter Results
+    
+    alt ThreatEye Enabled
+        UI->>ThreatEye: Quick Scan Request
+        ThreatEye->>API: Domain Analysis
+        API->>API: AI Threat Detection
+        API-->>ThreatEye: Risk Assessment
+        ThreatEye-->>UI: Security Status
+        
+        alt Threat Detected
+            UI->>User: Security Warning
+            User->>UI: User Decision
+        end
+    end
+    
+    UI->>WebView: Load Filtered URL
+    WebView->>Website: HTTPS Request
+    Website-->>WebView: Response
+    WebView->>Privacy: Apply Content Filters
+    Privacy->>Privacy: Block Trackers/Ads
+    Privacy-->>WebView: Cleaned Content
+    WebView-->>UI: Render Page
+    UI-->>User: Display Content

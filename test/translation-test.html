@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation Engine Test - Bharat Browser</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        .test-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .language-selector {
+            margin-bottom: 20px;
+        }
+        select {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            width: 200px;
+        }
+        .text-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 5px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            margin-bottom: 15px;
+            min-height: 60px;
+            resize: vertical;
+        }
+        .translate-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        .translate-btn:hover {
+            background: #45a049;
+        }
+        .result {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            min-height: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .status {
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .status.success {
+            background: rgba(76, 175, 80, 0.3);
+            border: 1px solid #4CAF50;
+        }
+        .status.error {
+            background: rgba(244, 67, 54, 0.3);
+            border: 1px solid #f44336;
+        }
+        .privacy-notice {
+            background: rgba(33, 150, 243, 0.3);
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #2196F3;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Bharat Browser Privacy Translation Engine Test</h1>
+        
+        <div id="status" class="status success">
+            Translation Engine Status: Loading...
+        </div>
+
+        <div class="test-section">
+            <h3>🌐 Multi-Language Translation Test</h3>
+            <p>Test the privacy-focused offline translation system that supports 12+ Indian languages without sending data to Google or other external services.</p>
+            
+            <div class="language-selector">
+                <label for="targetLang">Target Language:</label>
+                <select id="targetLang">
+                    <option value="hi">Hindi (हिंदी)</option>
+                    <option value="mr">Marathi (मराठी)</option>
+                    <option value="bn">Bengali (বাংলা)</option>
+                    <option value="ta">Tamil (தமிழ்)</option>
+                    <option value="te">Telugu (తెలుగు)</option>
+                    <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                    <option value="ml">Malayalam (മലയാളം)</option>
+                    <option value="gu">Gujarati (ગુજરાતી)</option>
+                    <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                    <option value="or">Odia (ଓଡ଼ିଆ)</option>
+                    <option value="as">Assamese (অসমীয়া)</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+
+            <textarea class="text-input" id="inputText" placeholder="Enter text to translate (English or any Indian language)">Welcome to Bharat Browser - Your Privacy-First Indian Browser</textarea>
+            
+            <button class="translate-btn" onclick="translateText()">🔄 Translate Text (Offline)</button>
+            
+            <div class="result" id="translationResult">
+                Translation will appear here...
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🛡️ Privacy Features</h3>
+            <ul class="feature-list">
+                <li>Offline Translation - No data sent to Google or external APIs</li>
+                <li>12+ Indian Languages Support</li>
+                <li>Local Dictionary-based Translation</li>
+                <li>Privacy-First Architecture</li>
+                <li>No User Tracking</li>
+                <li>Cultural Context Awareness</li>
+                <li>Secure Language Processing</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>🔍 UI Translation Test</h3>
+            <p>Test the UI elements translation:</p>
+            
+            <div class="language-selector">
+                <label for="uiLang">UI Language:</label>
+                <select id="uiLang" onchange="changeUILanguage()">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="mr">मराठी</option>
+                </select>
+            </div>
+
+            <div class="result" id="uiTranslationTest">
+                <p><strong>Browser Title:</strong> <span id="browserTitle">Bharat Browser</span></p>
+                <p><strong>Privacy Dashboard:</strong> <span id="privacyDashboard">Privacy Dashboard</span></p>
+                <p><strong>New Tab:</strong> <span id="newTab">New Tab</span></p>
+                <p><strong>Welcome Message:</strong> <span id="welcomeMsg">Welcome to Bharat Browser</span></p>
+            </div>
+        </div>
+
+        <div class="privacy-notice">
+            <h4>🔐 Privacy Guarantee</h4>
+            <p>This translation engine operates completely offline using local dictionaries. No text data is ever sent to Google, Microsoft, or any external translation service. Your privacy and data security are our top priority.</p>
+        </div>
+    </div>
+
+    <script>
+        let translationEngine = null;
+
+        // Initialize translation engine test
+        async function initializeTest() {
+            try {
+                // Test if we're running in Electron environment
+                if (typeof window.electronAPI !== 'undefined') {
+                    const result = await window.electronAPI.getTranslations('en');
+                    if (result.success) {
+                        document.getElementById('status').textContent = 'Translation Engine Status: ✅ Active (Privacy Mode)';
+                        document.getElementById('status').className = 'status success';
+                    } else {
+                        throw new Error(result.error || 'Failed to initialize');
+                    }
+                } else {
+                    // Fallback for testing outside Electron
+                    document.getElementById('status').textContent = 'Translation Engine Status: ⚠️ Demo Mode (Running outside Electron)';
+                    document.getElementById('status').className = 'status error';
+                }
+            } catch (error) {
+                console.error('Failed to initialize translation test:', error);
+                document.getElementById('status').textContent = 'Translation Engine Status: ❌ Error - ' + error.message;
+                document.getElementById('status').className = 'status error';
+            }
+        }
+
+        // Test translation function
+        async function translateText() {
+            const inputText = document.getElementById('inputText').value.trim();
+            const targetLang = document.getElementById('targetLang').value;
+            const resultDiv = document.getElementById('translationResult');
+
+            if (!inputText) {
+                resultDiv.innerHTML = '<em style="color: #ffeb3b;">Please enter text to translate</em>';
+                return;
+            }
+
+            resultDiv.innerHTML = '<em style="color: #81C784;">🔄 Translating using privacy-focused offline engine...</em>';
+
+            try {
+                if (typeof window.electronAPI !== 'undefined') {
+                    // Use real translation engine
+                    const result = await window.electronAPI.translateText(inputText, targetLang, 'auto');
+                    if (result.success) {
+                        resultDiv.innerHTML = `
+                            <strong>Original:</strong> ${inputText}<br>
+                            <strong>Translated (${targetLang}):</strong> ${result.translation}<br>
+                            <em style="color: #4CAF50;">✅ Translated offline without external APIs</em>
+                        `;
+                    } else {
+                        resultDiv.innerHTML = `<em style="color: #f44336;">❌ Translation failed: ${result.error}</em>`;
+                    }
+                } else {
+                    // Demo fallback
+                    setTimeout(() => {
+                        const demoTranslations = {
+                            'hi': 'भारत ब्राउज़र में आपका स्वागत है - आपका गोपनीयता-प्राथमिकता भारतीय ब्राउज़र',
+                            'mr': 'भारत ब्राउझरमध्ये आपले स्वागत आहे - तुमचा गोपनीयता-प्राथमिकता भारतीय ब्राउझर',
+                            'bn': 'ভারত ব্রাউজারে আপনাকে স্বাগতম - আপনার গোপনীয়তা-প্রথম ভারতীয় ব্রাউজার'
+                        };
+                        
+                        const translation = demoTranslations[targetLang] || 'Demo translation for ' + targetLang;
+                        resultDiv.innerHTML = `
+                            <strong>Original:</strong> ${inputText}<br>
+                            <strong>Demo Translation (${targetLang}):</strong> ${translation}<br>
+                            <em style="color: #FF9800;">⚠️ Demo mode - Real translation available in Bharat Browser</em>
+                        `;
+                    }, 1000);
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<em style="color: #f44336;">❌ Translation error: ${error.message}</em>`;
+            }
+        }
+
+        // Test UI language change
+        async function changeUILanguage() {
+            const selectedLang = document.getElementById('uiLang').value;
+            
+            try {
+                if (typeof window.electronAPI !== 'undefined') {
+                    const result = await window.electronAPI.getTranslations(selectedLang);
+                    if (result.success) {
+                        const translations = result.translations;
+                        
+                        // Update UI elements
+                        document.getElementById('browserTitle').textContent = translations['browser.title'] || 'Bharat Browser';
+                        document.getElementById('privacyDashboard').textContent = translations['privacy.title'] || 'Privacy Dashboard';
+                        document.getElementById('newTab').textContent = translations['browser.newTab'] || 'New Tab';
+                        document.getElementById('welcomeMsg').textContent = translations['message.welcome'] || 'Welcome to Bharat Browser';
+                    }
+                } else {
+                    // Demo fallback
+                    const demoUITranslations = {
+                        'en': {
+                            'browserTitle': 'Bharat Browser',
+                            'privacyDashboard': 'Privacy Dashboard',
+                            'newTab': 'New Tab',
+                            'welcomeMsg': 'Welcome to Bharat Browser'
+                        },
+                        'hi': {
+                            'browserTitle': 'भारत ब्राउज़र',
+                            'privacyDashboard': 'गोपनीयता डैशबोर्ड',
+                            'newTab': 'नया टैब',
+                            'welcomeMsg': 'भारत ब्राउज़र में आपका स्वागत है'
+                        },
+                        'mr': {
+                            'browserTitle': 'भारत ब्राउझर',
+                            'privacyDashboard': 'गोपनीयता डॅशबोर्ड',
+                            'newTab': 'नवीन टॅब',
+                            'welcomeMsg': 'भारत ब्राउझरमध्ये आपले स्वागत आहे'
+                        }
+                    };
+                    
+                    const trans = demoUITranslations[selectedLang] || demoUITranslations['en'];
+                    document.getElementById('browserTitle').textContent = trans.browserTitle;
+                    document.getElementById('privacyDashboard').textContent = trans.privacyDashboard;
+                    document.getElementById('newTab').textContent = trans.newTab;
+                    document.getElementById('welcomeMsg').textContent = trans.welcomeMsg;
+                }
+            } catch (error) {
+                console.error('Failed to change UI language:', error);
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initializeTest);
+
+        // Add keyboard shortcut for translation
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                translateText();
+            }
+        });
+    </script>
+</body>
+</html>

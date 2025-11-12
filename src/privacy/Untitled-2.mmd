@@ -1,0 +1,32 @@
+---
+id: 3f437cb8-acbf-45d7-9cfd-5dcd9005fa26
+---
+flowchart TD
+    A@{ shape: circle, label: "User Launch" } --> B@{ shape: rect, label: "Initialize Browser" }
+    B --> C@{ shape: diamond, label: "Load Start Page?" }
+    C -->|Yes| D@{ shape: rect, label: "Display Welcome Screen" }
+    C -->|No| E@{ shape: rect, label: "Load Previous Session" }
+    
+    D --> F@{ shape: rect, label: "User Input" }
+    E --> F
+    F --> G@{ shape: diamond, label: "Input Type?" }
+    
+    G -->|URL| H@{ shape: rect, label: "Security Check" }
+    G -->|Search| I@{ shape: rect, label: "DuckDuckGo Search" }
+    
+    H --> J@{ shape: diamond, label: "ThreatEye Scan?" }
+    J -->|Enabled| K@{ shape: rect, label: "AI Threat Analysis" }
+    J -->|Disabled| L@{ shape: rect, label: "Privacy Filter" }
+    
+    K --> M@{ shape: diamond, label: "Threat Detected?" }
+    M -->|Yes| N@{ shape: rect, label: "Block & Alert" }
+    M -->|No| L
+    
+    L --> O@{ shape: rect, label: "Load Website" }
+    I --> O
+    
+    O --> P@{ shape: rect, label: "Apply Blockers" }
+    P --> Q@{ shape: rect, label: "Render Content" }
+    Q --> R@{ shape: circle, label: "User Browsing" }
+    
+    N --> F
